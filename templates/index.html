@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>House Predictor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* 🔥 Title Style */
+.title {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* 🔥 Layout */
+.main-box {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* 🔥 Form Box */
+.form-box {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    width: 350px;
+}
+
+/* 🔥 Result Box */
+.result-box {
+    background: rgba(255,255,255,0.2);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    width: 300px;
+    text-align: center;
+    color: white;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* 🔥 Inputs */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* 🔥 Button */
+button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* 🔥 Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 🔥 Background */
+.slider {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -2;
+}
+
+/* 🔥 Images stacked */
+.slides img {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0;
+}
+
+/* 🔥 Fade Animation */
+.slides img:nth-child(1) {
+    animation: fade 24s infinite;
+}
+.slides img:nth-child(2) {
+    animation: fade 24s infinite;
+    animation-delay: 6s;
+}
+.slides img:nth-child(3) {
+    animation: fade 24s infinite;
+    animation-delay: 12s;
+}
+.slides img:nth-child(4) {
+    animation: fade 24s infinite;
+    animation-delay: 18s;
+}
+
+/* 🔥 Keyframes */
+@keyframes fade {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    25%  { opacity: 1; }
+    30%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+
+/* 🔥 Overlay */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+/* 🔥 Card UI */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 400px;
+    margin: 40px auto;
+}
+
+
+.card {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+input:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 10px #00ffc3;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.result {
+    margin-top: 15px;
+    text-align: center;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 10px;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 Image Slider -->
+<div class="slider">
+   <div class="slides">
+    <img src="{{ url_for('static', filename='images/villa.jpg') }}">
+    <img src="{{ url_for('static', filename='images/bungalow.jpg') }}">
+    <img src="{{ url_for('static', filename='images/apartment.jpg') }}">
+    <img src="{{ url_for('static', filename='images/house.jpg') }}">
+</div>
+</div>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+    <h1 class="title">🏡 House Predictor</h1>
+
+    <div class="main-box">
+
+        <!-- LEFT SIDE FORM -->
+        <div class="form-box">
+            <form action="/predict" method="POST">
+
+                <select name="location">
+                    <option>Pune</option>
+                    <option>Mumbai</option>
+                    <option>Delhi</option>
+                    <option>Bangalore</option>
+                    <option>Hyderabad</option>
+                </select>
+
+                <input type="number" name="area" placeholder="Area (sqft)" required>
+                <input type="number" name="bedrooms" placeholder="Bedrooms" required>
+                <input type="number" name="balcony" placeholder="Balcony" required>
+                <input type="number" name="parking" placeholder="Parking" required>
+                <input type="number" name="floor" placeholder="Floor" required>
+
+                <select name="furnishing">
+                    <option>Unfurnished</option>
+                    <option>Semi-Furnished</option>
+                    <option>Furnished</option>
+                </select>
+
+                <button type="submit">🚀 Predict</button>
+            </form>
+            <div style="text-align:center; margin-top:20px;">
+    <a href="/dashboard" class="dashboard-btn">📊 View Dashboard</a>
+    </div>
+        </div>
+
+        <!-- RIGHT SIDE RESULT -->
+        {% if price %}
+        <div class="result-box">
+            <h2>💰 ₹ {{ price }}</h2>
+            <h3>🏠 {{ house_type }}</h3>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

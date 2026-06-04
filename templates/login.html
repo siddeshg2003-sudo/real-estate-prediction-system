@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            overflow: hidden;
+        }
+
+        /* BACKGROUND SLIDER */
+        .slider {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s;
+        }
+
+        .active {
+            opacity: 1;
+        }
+
+        /* YOUR IMAGES */
+       
+    .slide:nth-child(2) {
+        background-image: url("{{ url_for('static', filename='images/bungalow.jpg.jpg') }}");
+        }
+
+    .slide:nth-child(3) {
+         background-image: url("{{ url_for('static', filename='images/house.jpg.jpg') }}");
+        }
+
+    .slide:nth-child(4) {
+        background-image: url("{{ url_for('static', filename='images/villa.jpg.jpg') }}");
+        }
+        
+        /* DARK OVERLAY */
+        .overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        /* CENTER BOX */
+        .box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            width: 300px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SLIDER -->
+<div class="slider">
+    <div class="slide active"></div>
+    <div class="slide"></div>
+    <div class="slide"></div>
+</div>
+
+<div class="overlay"></div>
+
+<!-- FORM -->
+<div class="box">
+    <h2>👋 Welcome</h2>
+
+    <form action="/start" method="POST">
+        <input type="text" name="name" placeholder="Enter your name" required>
+        <input type="text" name="phone" placeholder="Enter your phone number" required>
+
+        <button type="submit">Continue →</button>
+    </form>
+</div>
+
+<!-- JS -->
+<script>
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 5000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <h2>👤 Name: {{ name }}</h2>
+    <h3>📞 Phone: {{ phone }}</h3>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #0f172a, #1e293b);
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 35px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, #6366f1, #9333ea);
+            padding: 15px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #334155;
+        }
+
+        tr:hover {
+            background: #475569;
+            transition: 0.2s;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #22c55e;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #16a34a;
+        }
+
+        .price {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .type {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Prediction Dashboard</h1>
+
+    <a href="/" class="back-btn">⬅ Back to Home</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Location</th>
+            <th>Area</th>
+            <th>Bedrooms</th>
+            <th>Balcony</th>
+            <th>Parking</th>
+            <th>Floor</th>
+            <th>Furnishing</th>
+            <th>Price</th>
+            <th>Type</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}</td>
+            <td class="price">₹ {{ row[8] }}</td>
+            <td class="type">{{ row[9] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
